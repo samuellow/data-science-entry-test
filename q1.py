@@ -27,6 +27,7 @@ def swap(x, y):
                 pass
         return None
 
+    # Convert numeric strings to int or float
     x = convert(x)
     y = convert(y)
     if x is None or y is None:
@@ -34,9 +35,14 @@ def swap(x, y):
     else:
         xt = type(x)
         yt = type(y)
-        x = x * y
-        y = xt(x / y)
-        x = yt(x / y)
+        x = x + y
+        y = xt(x - y)
+        x = yt(x - y)
+        # Multiplication/division works as well but may need to check for
+        # division by zero
+        # x = x * y
+        # y = xt(x / y)
+        # x = yt(x / y)
         print(f"{x} {y}")
         return
 
@@ -48,6 +54,7 @@ def swap(x, y):
 print(swap("Apple", 10))
 # two integers
 swap(9, 17)
+swap(0, -1)
 # one integer, one float
 swap(23.4, -6)
 # two floats
